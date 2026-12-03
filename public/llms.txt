@@ -10,11 +10,12 @@ O Afilaxy não realiza diagnóstico médico. O Índice de Bem-Estar e Risco é u
 - [Para profissionais de saúde](https://afilaxy.com/profissionais): Planos para médicos e outros profissionais de saúde terem perfil verificado no app.
 - [Política de Privacidade](https://afilaxy.com/privacidade): Como os dados pessoais dos usuários são tratados, em conformidade com a LGPD.
 - [Termos de Uso](https://afilaxy.com/termos): Termos gerais e condições de uso da plataforma.
+- [Guia Prático de Dispositivos Inalatórios](https://afilaxy.com/guia-inalatorio): Indicação, com link para a página oficial, do guia gratuito de autoria do LEDAR/UFAL Arapiraca (RFB Editora, 2026). Material educativo complementar, que não substitui a orientação médica. Os autores, o LEDAR e a UFAL não têm vínculo com o Afilaxy.
 
 ## Baixe o app
 
 - [Android (Google Play)](https://play.google.com/store/apps/details?id=com.afilaxy.app&hl=pt_BR)
-- [iOS (TestFlight, Beta)](https://testflight.apple.com/join/WHuhbecE)
+- [iOS (TestFlight, Beta)](https://afilaxy.com/ios): Passo a passo de instalação. Primeiro o TestFlight, depois o convite do Afilaxy; não é preciso código.
 
 ## Pesquisa
 

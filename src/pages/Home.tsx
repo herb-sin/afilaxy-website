@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Carousel from '../components/Carousel'
 import TestimonialCarousel from '../components/TestimonialCarousel'
 import SocialIcon from '../components/SocialIcon'
@@ -98,10 +99,10 @@ export default function Home() {
                 className="inline-flex items-center justify-center gap-2 rounded-pill bg-primary px-6 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-dark">
                 📱 Baixar para Android
               </a>
-              <a href="https://testflight.apple.com/join/WHuhbecE" target="_blank" rel="noopener noreferrer"
+              <Link to="/ios"
                 className="inline-flex items-center justify-center gap-2 rounded-pill border-2 border-primary px-6 py-3 font-semibold text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary hover:text-white">
                 🍎 Testar no iOS (TestFlight)
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -255,10 +256,10 @@ export default function Home() {
                 className="inline-flex items-center gap-2 rounded-pill bg-primary px-8 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-dark">
                 📱 Baixar na Google Play
               </a>
-              <a href="https://testflight.apple.com/join/WHuhbecE" target="_blank" rel="noopener noreferrer"
+              <Link to="/ios"
                 className="inline-flex items-center gap-2 rounded-pill border-2 border-white/80 px-8 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10">
                 🍎 Testar no iOS (TestFlight)
-              </a>
+              </Link>
             </div>
             <p className="mt-4 text-sm text-white/60">Versão Beta — disponível para Android e iOS (TestFlight).</p>
 

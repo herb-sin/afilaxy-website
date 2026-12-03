@@ -5,6 +5,7 @@ import './index.css'
 import Layout from './components/Layout'
 
 import ScrollToTop from './components/ScrollToTop'
+import RouteMeta from './components/RouteMeta'
 
 // Cada página só é baixada quando sua rota é realmente visitada — a Home, por
 // exemplo, deixa de carregar o Firebase (usado só em /profissionais) de graça.
@@ -14,6 +15,7 @@ const Success = lazy(() => import('./pages/Success'))
 const Privacidade = lazy(() => import('./pages/Privacidade'))
 const TermosDeUso = lazy(() => import('./pages/TermosDeUso'))
 const GuiaInalatorio = lazy(() => import('./pages/GuiaInalatorio'))
+const InstalarIOS = lazy(() => import('./pages/InstalarIOS'))
 
 function RouteFallback() {
   return (
@@ -27,6 +29,7 @@ const app = (
   <React.StrictMode>
     <BrowserRouter>
       <ScrollToTop />
+      <RouteMeta />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route element={<Layout />}>
@@ -36,6 +39,7 @@ const app = (
             <Route path="/privacidade" element={<Privacidade />} />
             <Route path="/termos" element={<TermosDeUso />} />
             <Route path="/guia-inalatorio" element={<GuiaInalatorio />} />
+            <Route path="/ios" element={<InstalarIOS />} />
           </Route>
         </Routes>
       </Suspense>

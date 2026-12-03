@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const distDir = path.resolve(__dirname, '../dist')
 const PORT = 4173
+const SITE_URL = 'https://afilaxy.com'
 
 const MIME = {
   '.html': 'text/html; charset=UTF-8',
@@ -50,28 +51,31 @@ const ROUTES = [
   { path: '/profissionais', out: 'profissionais.html' },
   { path: '/privacidade', out: 'privacidade.html' },
   { path: '/termos', out: 'termos.html' },
+  { path: '/guia-inalatorio', out: 'guia-inalatorio.html' },
+  { path: '/ios', out: 'ios.html' },
 ]
 
+// Devolve null quando o caminho não é um arquivo do dist/ (fallback de SPA).
 async function resolveFile(urlPath) {
-  let filePath = path.join(distDir, urlPath)
+  const filePath = path.join(distDir, urlPath)
   try {
-    const s = await fsStat(filePath)
-    if (s.isDirectory()) filePath = path.join(filePath, 'index.html')
+    return (await fsStat(filePath)).isFile() ? filePath : null
   } catch {
-    // não existe como arquivo — cai no fallback de SPA abaixo
+    return null
   }
-  if (!existsSync(filePath)) filePath = path.join(distDir, 'index.html')
-  return filePath
 }
 
-function startServer() {
+// `template` é o index.html original do Vite, lido antes de a home ser gravada por cima.
+// Se as rotas seguintes partissem da home já renderizada, o <h1> dela faria a checagem
+// passar mesmo com o JavaScript quebrado, e a home seria salva no lugar da página.
+function startServer(template) {
   return new Promise((resolve) => {
     const server = createServer(async (req, res) => {
       const urlPath = decodeURIComponent((req.url || '/').split('?')[0])
       try {
         const filePath = await resolveFile(urlPath)
-        const data = await readFile(filePath)
-        const ext = path.extname(filePath)
+        const data = filePath ? await readFile(filePath) : template
+        const ext = filePath ? path.extname(filePath) : '.html'
         res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' })
         res.end(data)
       } catch {
@@ -89,18 +93,33 @@ async function main() {
     process.exit(1)
   }
 
-  const server = await startServer()
+  const template = await readFile(path.join(distDir, 'index.html'))
+  const server = await startServer(template)
   const browser = await chromium.launch()
 
   try {
     for (const route of ROUTES) {
       const page = await browser.newPage()
+      const pageErrors = []
+      page.on('pageerror', (err) => pageErrors.push(err.message))
       // Bloqueia o Clarity: sem isso, cada build gera uma sessão falsa (o Chromium
       // headless visitando as rotas) nas métricas do site.
       await page.route(/clarity\.ms/, (r) => r.abort())
       await page.goto(`http://localhost:${PORT}${route.path}`, { waitUntil: 'networkidle' })
-      // Espera o conteúdo real aparecer antes de capturar o HTML.
-      await page.waitForSelector('h1', { timeout: 10000 }).catch(() => {})
+      // Espera o conteúdo real aparecer antes de capturar o HTML. Sem <h1> o build falha de
+      // propósito: é melhor o deploy parar do que uma página em branco ir ao ar (acontece
+      // em /profissionais, por exemplo, quando faltam as variáveis VITE_FIREBASE_*).
+      await page.waitForSelector('main h1', { timeout: 10000 }).catch(() => {
+        const detail = pageErrors.length ? ` Erros na página: ${pageErrors.join(' | ')}` : ''
+        throw new Error(`${route.path} não renderizou nenhum <h1>.${detail}`)
+      })
+      // Garante que a rota tem metadados próprios em src/components/RouteMeta.tsx.
+      const canonical = await page.evaluate(
+        () => document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,
+      )
+      if (canonical !== SITE_URL + route.path) {
+        throw new Error(`${route.path} sem canonical correto (encontrado: ${canonical}). Confira RouteMeta.tsx.`)
+      }
       // Remove as <script src="…clarity.ms…"> que o snippet do index.html injeta ao rodar.
       // Se ficassem no HTML gravado, o Clarity carregaria duas vezes para o visitante
       // (as tags gravadas + o snippet rodando de novo): "CL001 Multiple Clarity tags".
