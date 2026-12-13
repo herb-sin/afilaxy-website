@@ -192,10 +192,10 @@ export default function Home() {
               </a>
             </div>
             <p className="mt-4 text-sm text-white/60 max-w-3xl mx-auto">
-              <strong className="text-white/80">Errata:</strong> a versão publicada nos anais e o pôster citam duas referências que não existem (Alotaibi et al., 2020; Patel et al., 2021), corrigidas na versão disponível acima.
+              <strong className="text-white/80">Errata:</strong> a versão publicada nos anais e o pôster citam duas referências que não existem (Alotaibi et al., 2020; Patel et al., 2021). A versão corrigida acima, de dezembro de 2026, ajusta as referências e a interpretação dos resultados.
             </p>
             <p className="mt-2 text-sm text-white/60 max-w-3xl mx-auto">
-              <strong className="text-white/80">Adendo:</strong> um estudo posterior mostrou que o desempenho do modelo vinha de variáveis sintéticas derivadas do próprio rótulo. Os resultados demonstram o método, mas não a capacidade de prever crises, que será avaliada com dados reais.{' '}
+              <strong className="text-white/80">Adendo:</strong> um estudo posterior mostrou que o desempenho do modelo vinha de variáveis sintéticas derivadas do próprio rótulo: sem elas, os modelos acertam tanto quanto o acaso. Os resultados demonstram o método, mas não a capacidade de prever crises, que será avaliada com dados reais.{' '}
               <a href="https://github.com/herb-sin/afilaxy-ml/blob/main/ERRATA.md" target="_blank" rel="noopener noreferrer"
                 className="font-semibold text-white/90 underline hover:text-white">Detalhes no GitHub</a>.
             </p>
