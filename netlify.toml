@@ -2,6 +2,15 @@
   command = "npm run build"
   publish = "dist"
 
+# Pôster do ENIAC 2026, retirado por conter referências inexistentes e
+# conclusões já corrigidas. Links antigos levam à errata.
+# Precisa vir antes da regra "/*".
+[[redirects]]
+  from = "/assets/ENIAC%202026%20-%20Poster.pdf"
+  to = "https://github.com/herb-sin/afilaxy-ml/blob/main/ERRATA.md"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
