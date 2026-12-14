@@ -5,7 +5,7 @@ export default function Privacidade() {
     <div className="pt-24">
       <section className="bg-gradient-to-br from-gray-50 to-teal-50 py-16 text-center">
         <h1 className="text-4xl font-bold text-secondary">Política de Privacidade</h1>
-        <p className="mt-2 text-muted">AFILAXY — Última atualização: novembro de 2026</p>
+        <p className="mt-2 text-muted">AFILAXY — Última atualização: dezembro de 2026</p>
       </section>
 
       <section className="py-16">
@@ -81,15 +81,37 @@ export default function Privacidade() {
           <h3 className="mt-4 text-lg font-semibold text-secondary">2.6 Geolocalização</h3>
           <ul className="list-disc space-y-1 pl-6 text-muted">
             <li>
-              <strong>Localização precisa (GPS)</strong> — coletada apenas durante pedido P2P ativo;
-              compartilhada somente com o Helper que aceitou o pedido; não retida após encerramento
-              da sessão
+              <strong>Localização precisa do solicitante (GPS)</strong> — coletada ao criar um pedido
+              de ajuda P2P; compartilhada somente com o Helper que aceitou o pedido; ao encerrar o
+              pedido, é reduzida à região (~1 km)
             </li>
             <li>
-              <strong>Localização aproximada (cidade/região)</strong> — utilizada para consulta de
-              AQI e clima junto a WAQI e OpenMeteo, sem identificação individual; não armazenada
+              <strong>Localização aproximada do pedido (~100 m)</strong> — enquanto o pedido estiver
+              ativo, fica disponível a usuários autenticados do app, sem o nome do solicitante, para
+              avisar Helpers próximos; apagada ao encerrar o pedido
+            </li>
+            <li>
+              <strong>Localização precisa enviada no chat</strong> — somente quando o solicitante ou o
+              Helper toca no botão para compartilhá-la, com o pedido ativo; visível somente para o
+              outro participante do chat; as coordenadas são apagadas ao encerrar o pedido e fica só o
+              aviso de que foi enviada
+            </li>
+            <li>
+              <strong>Localização aproximada do Helper (~100 m)</strong> — coletada enquanto o Modo
+              Ajudante estiver ligado, inclusive em segundo plano; não é exibida a outros usuários (o
+              solicitante vê só o primeiro nome e a distância aproximada); apagada ao desligar o Modo
+              Ajudante
+            </li>
+            <li>
+              <strong>Localização aproximada para dados ambientais (~100 m)</strong> — utilizada para
+              consulta de AQI e clima junto a WAQI e OpenMeteo, sem identificação individual; não
+              armazenada
             </li>
           </ul>
+          <p>
+            Após o encerramento do pedido, a região aproximada (~1 km) permanece no histórico de
+            pedidos do Usuário até a exclusão da conta.
+          </p>
           <p>A AFILAXY não realiza rastreamento contínuo da localização do Usuário fora dos contextos acima.</p>
 
           <h3 className="mt-4 text-lg font-semibold text-secondary">2.7 Histórico de Pedidos de Ajuda</h3>
@@ -130,7 +152,7 @@ export default function Privacidade() {
             O compartilhamento ocorre exclusivamente nas seguintes situações:
           </p>
           <ul className="list-disc space-y-1 pl-6 text-muted">
-            <li><strong>Helper voluntário</strong> — durante emergência P2P ativa, o nome e a localização aproximada do solicitante são exibidos ao Helper que aceitou o pedido, pelo tempo de duração da sessão</li>
+            <li><strong>Participantes da emergência</strong> — durante emergência P2P ativa, o nome e a localização do solicitante são compartilhados com o Helper que aceitou o pedido. Solicitante e Helper também podem, por decisão própria, enviar sua localização precisa um ao outro pelo chat. As coordenadas precisas deixam de estar disponíveis quando o pedido é encerrado (seção 2.6)</li>
             <li><strong>Profissional de Saúde vinculado</strong> — dados de bem-estar são compartilhados com o Profissional cadastrado no Portal, mediante consentimento expresso e revogável do Usuário</li>
             <li><strong>Processadores de dados</strong> — serviços de infraestrutura que tratam dados em nome da AFILAXY sob obrigações contratuais de confidencialidade (detalhados na seção 5)</li>
             <li><strong>Autoridades competentes</strong> — em cumprimento de ordem judicial ou determinação legal</li>
@@ -141,7 +163,8 @@ export default function Privacidade() {
           <ul className="list-disc space-y-1 pl-6 text-muted">
             <li>
               <strong>Firebase / Google LLC</strong> — autenticação, banco de dados em nuvem e
-              notificações push (FCM). Recebe dados de conta, check-ins, perfil e tokens de sessão.
+              notificações push (FCM). Recebe dados de conta, check-ins, perfil, localização (seção 2.6)
+              e tokens de sessão.
             </li>
             <li>
               <strong>Gmail / Google LLC</strong> — envio, à própria AFILAXY, do aviso de cada novo
@@ -149,11 +172,11 @@ export default function Privacidade() {
             </li>
             <li>
               <strong>WAQI (World Air Quality Index)</strong> — dados de qualidade do ar (AQI).
-              Recebe localização aproximada por cidade/região.
+              Recebe localização aproximada (~100 m).
             </li>
             <li>
-              <strong>OpenMeteo</strong> — dados meteorológicos. Recebe localização aproximada por
-              cidade/região.
+              <strong>OpenMeteo</strong> — dados meteorológicos. Recebe localização aproximada
+              (~100 m).
             </li>
             <li>
               <strong>Ahrefs Web Analytics</strong> — estatísticas de audiência do site institucional
@@ -165,7 +188,7 @@ export default function Privacidade() {
               cookies e mascara automaticamente campos de formulário e conteúdo sensível.
             </li>
           </ul>
-          <p>Nenhum dos processadores recebe dados do Perfil Médico autodeclarado ou dados de localização precisa do Usuário.</p>
+          <p>WAQI e OpenMeteo não recebem a identificação da conta, dados do Perfil Médico autodeclarado nem a localização precisa do Usuário.</p>
 
           <h2 className="mt-8 text-2xl font-bold text-secondary">6. Segurança das Informações</h2>
           <ul className="list-disc space-y-1 pl-6 text-muted">
@@ -184,10 +207,12 @@ export default function Privacidade() {
 
           <h2 className="mt-8 text-2xl font-bold text-secondary">7. Retenção de Dados</h2>
           <ul className="list-disc space-y-1 pl-6 text-muted">
-            <li><strong>Dados de cadastro e perfil</strong> — vigência da conta + 5 anos após encerramento</li>
+            <li><strong>Dados de cadastro e perfil</strong> — até a exclusão da conta</li>
             <li><strong>Perfil Médico autodeclarado</strong> — até revogação do consentimento ou encerramento da conta</li>
             <li><strong>Check-ins e Índice de Bem-Estar</strong> — pelo período de vigência da conta</li>
-            <li><strong>Geolocalização em tempo real</strong> — não retida após encerramento da sessão</li>
+            <li><strong>Localização precisa em emergências</strong> — até o encerramento do pedido</li>
+            <li><strong>Região do pedido de ajuda (~1 km)</strong> — até a exclusão da conta</li>
+            <li><strong>Localização do Modo Ajudante (~100 m)</strong> — até desligar o Modo Ajudante</li>
             <li><strong>Dados de navegação e logs</strong> — até 6 meses</li>
             <li><strong>Dados anonimizados para pesquisa</strong> — indefinidamente (não permitem identificação)</li>
           </ul>
