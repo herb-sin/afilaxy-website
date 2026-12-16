@@ -44,7 +44,13 @@ export default function Privacidade() {
             <li>Alergias conhecidas</li>
             <li>Medicações em uso</li>
             <li>Condições médicas</li>
+            <li>Crises graves de asma</li>
           </ul>
+          <p>
+            Também são opcionais o ano de nascimento, que mostra a idade no relatório de saúde do
+            próprio Usuário, e o sexo, o estado e o município, usados somente em pesquisa, se
+            autorizada (seção 2.10).
+          </p>
           <div className="rounded-md bg-amber-50 p-4 text-sm text-amber-800 not-prose my-4">
             <strong>Atenção:</strong> estes dados constituem dados pessoais sensíveis nos termos do
             art. 5º, II da LGPD. Seu tratamento é realizado exclusivamente com base no consentimento
@@ -70,6 +76,11 @@ export default function Privacidade() {
             <li><strong>AQI, temperatura e umidade</strong> — dados ambientais para contextualização do check-in</li>
             <li><strong>Data, hora e período</strong> — matinal ou noturno, para registro histórico</li>
           </ul>
+          <p>
+            O Usuário também pode responder, a cada quatro semanas, ao Teste de Controle da Asma
+            (ACT). As respostas e a pontuação são guardadas na conta para acompanhamento e para o
+            relatório de saúde do próprio Usuário.
+          </p>
 
           <h3 className="mt-4 text-lg font-semibold text-secondary">2.5 Índice de Bem-Estar e Risco</h3>
           <p>
@@ -136,13 +147,37 @@ export default function Privacidade() {
             número de envios por dia, sem armazenamento do IP original.
           </p>
 
+          <h3 className="mt-4 text-lg font-semibold text-secondary">2.10 Pesquisa Científica (opcional)</h3>
+          <p>
+            A participação é desligada por padrão e depende de consentimento específico do Usuário.
+            Quem autoriza permite o uso dos seguintes dados em pesquisas sobre asma e no
+            desenvolvimento de modelos de previsão de crises: check-ins, testes de controle da asma
+            (ACT), índices de risco, pedidos de ajuda (com a região de ~1 km e o contexto ambiental),
+            ano de nascimento, sexo, estado e município, e as comorbidades, alergias e crises graves
+            marcadas no Perfil Médico.
+          </p>
+          <p>
+            Esses dados são <strong>pseudonimizados</strong>: saem identificados por um código, sem
+            nome, e-mail, telefone, mensagens, textos livres do perfil ou localização precisa. Não são
+            dados anônimos, porque o código ainda permite à AFILAXY relacioná-los ao Usuário; por isso
+            continuam protegidos pela LGPD como dados pessoais sensíveis. Fora da equipe de pesquisa,
+            são divulgados somente resultados agregados, sem identificação individual.
+          </p>
+          <p>
+            Recusar ou revogar não altera o acesso ao aplicativo. A revogação pode ser feita a qualquer
+            momento, no Android em Perfil &gt; Privacidade e conta e no iOS em Configurações &gt;
+            Privacidade, e impede o uso dos dados em novas extrações. O Usuário também pode pedir a
+            eliminação dos dados já extraídos pelo canal da seção 12.
+          </p>
+
           <h2 className="mt-8 text-2xl font-bold text-secondary">3. Base Legal para o Tratamento</h2>
           <ul className="list-disc space-y-1 pl-6 text-muted">
             <li><strong>Dados de cadastro e navegação</strong> — execução de contrato (art. 7º, V) e legítimo interesse (art. 7º, IX)</li>
             <li><strong>Perfil Médico autodeclarado</strong> — consentimento expresso do titular (art. 11, I)</li>
             <li><strong>Check-ins de bem-estar</strong> — execução de contrato (art. 7º, V)</li>
             <li><strong>Geolocalização em emergências</strong> — consentimento (art. 7º, I) e proteção da vida (art. 7º, VIII)</li>
-            <li><strong>Dados anonimizados para pesquisa</strong> — pesquisa com garantia de anonimização (art. 7º, IV)</li>
+            <li><strong>Dados pseudonimizados para pesquisa</strong> (opcional, seção 2.10) — consentimento específico do titular (art. 11, I)</li>
+            <li><strong>Estatísticas anonimizadas e agregadas</strong> — não são dados pessoais (art. 12)</li>
             <li><strong>Profissionais interessados</strong> — procedimentos preliminares a contrato, a pedido do titular (art. 7º, V)</li>
           </ul>
 
@@ -156,7 +191,7 @@ export default function Privacidade() {
             <li><strong>Profissional de Saúde vinculado</strong> — dados de bem-estar são compartilhados com o Profissional cadastrado no Portal, mediante consentimento expresso e revogável do Usuário</li>
             <li><strong>Processadores de dados</strong> — serviços de infraestrutura que tratam dados em nome da AFILAXY sob obrigações contratuais de confidencialidade (detalhados na seção 5)</li>
             <li><strong>Autoridades competentes</strong> — em cumprimento de ordem judicial ou determinação legal</li>
-            <li><strong>Pesquisa e saúde pública</strong> — dados anonimizados e agregados, sem possibilidade de identificação individual</li>
+            <li><strong>Pesquisa e saúde pública</strong> — somente resultados anonimizados e agregados, sem identificação individual. Os dados pseudonimizados da seção 2.10 ficam restritos à equipe de pesquisa</li>
           </ul>
 
           <h2 className="mt-8 text-2xl font-bold text-secondary">5. Processadores Terceiros</h2>
@@ -195,7 +230,7 @@ export default function Privacidade() {
             <li>Criptografia de dados em trânsito (TLS/HTTPS) e em repouso (infraestrutura Firebase/GCP)</li>
             <li>Senhas armazenadas com hash criptográfico não reversível</li>
             <li>Controle de acesso por perfil de usuário com regras de segurança no banco de dados</li>
-            <li>Acesso ao Perfil Médico restrito ao próprio Usuário e, mediante consentimento, ao Profissional de Saúde vinculado</li>
+            <li>Acesso ao Perfil Médico restrito ao próprio Usuário e, mediante consentimento, ao Profissional de Saúde vinculado e ao uso em pesquisa descrito na seção 2.10</li>
             <li>Chat de emergência acessível exclusivamente pelo solicitante e pelo Helper da sessão</li>
             <li>Monitoramento de acessos e logs de auditoria</li>
           </ul>
@@ -214,7 +249,8 @@ export default function Privacidade() {
             <li><strong>Região do pedido de ajuda (~1 km)</strong> — até a exclusão da conta</li>
             <li><strong>Localização do Modo Ajudante (~100 m)</strong> — até desligar o Modo Ajudante</li>
             <li><strong>Dados de navegação e logs</strong> — até 6 meses</li>
-            <li><strong>Dados anonimizados para pesquisa</strong> — indefinidamente (não permitem identificação)</li>
+            <li><strong>Dados pseudonimizados para pesquisa</strong> — enquanto durar a pesquisa ou até o pedido de eliminação pelo Usuário (seção 2.10)</li>
+            <li><strong>Estatísticas anonimizadas e agregadas</strong> — indefinidamente (não permitem identificação)</li>
           </ul>
 
           <h2 className="mt-8 text-2xl font-bold text-secondary">8. Dados Biométricos (HealthKit e Health Connect)</h2>
